@@ -131,7 +131,8 @@ func setupIam() IdentityAccessManagement {
 	}
 
 	iam.identities = append(iam.identities, &Identity{
-		Name: "default",
+		Name:    "default",
+		Enabled: true,
 		Credentials: []*Credential{
 			{
 				AccessKey: defaultAccessKeyId,

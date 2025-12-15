@@ -26,6 +26,7 @@ func setupTestIAMForV2Auth() *IdentityAccessManagement {
 		Actions: []Action{
 			s3_constants.ACTION_ADMIN,
 		},
+		Enabled: true,
 	}
 
 	iam.identities = append(iam.identities, testIdentity)

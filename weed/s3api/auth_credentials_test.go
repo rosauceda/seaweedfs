@@ -191,23 +191,24 @@ func TestLoadS3ApiConfiguration(t *testing.T) {
 					},
 				},
 			},
-			expectIdent: &Identity{
-				Name:         "notSpecifyAccountId",
-				Account:      &AccountAdmin,
-				PrincipalArn: "arn:aws:iam::user/notSpecifyAccountId",
-				Actions: []Action{
-					"Read",
-					"Write",
-				},
-				Credentials: []*Credential{
-					{
-						AccessKey: "some_access_key1",
-						SecretKey: "some_secret_key2",
-					},
+		expectIdent: &Identity{
+			Name:         "notSpecifyAccountId",
+			Account:      &AccountAdmin,
+			PrincipalArn: "arn:aws:iam::user/notSpecifyAccountId",
+			Actions: []Action{
+				"Read",
+				"Write",
+			},
+			Credentials: []*Credential{
+				{
+					AccessKey: "some_access_key1",
+					SecretKey: "some_secret_key2",
 				},
 			},
+			Enabled: true,
 		},
-		"specifiedAccountID": {
+	},
+	"specifiedAccountID": {
 			pbAccount: &pbSpecifiedAccount,
 			pbIdent: &iam_pb.Identity{
 				Name:    "specifiedAccountID",
@@ -217,17 +218,18 @@ func TestLoadS3ApiConfiguration(t *testing.T) {
 					"Write",
 				},
 			},
-			expectIdent: &Identity{
-				Name:         "specifiedAccountID",
-				Account:      &specifiedAccount,
-				PrincipalArn: "arn:aws:iam::user/specifiedAccountID",
-				Actions: []Action{
-					"Read",
-					"Write",
-				},
+		expectIdent: &Identity{
+			Name:         "specifiedAccountID",
+			Account:      &specifiedAccount,
+			PrincipalArn: "arn:aws:iam::user/specifiedAccountID",
+			Actions: []Action{
+				"Read",
+				"Write",
 			},
+			Enabled: true,
 		},
-		"anonymous": {
+	},
+	"anonymous": {
 			pbIdent: &iam_pb.Identity{
 				Name: "anonymous",
 				Actions: []string{
@@ -235,17 +237,18 @@ func TestLoadS3ApiConfiguration(t *testing.T) {
 					"Write",
 				},
 			},
-			expectIdent: &Identity{
-				Name:         "anonymous",
-				Account:      &AccountAnonymous,
-				PrincipalArn: "arn:aws:iam::user/anonymous",
-				Actions: []Action{
-					"Read",
-					"Write",
-				},
+		expectIdent: &Identity{
+			Name:         "anonymous",
+			Account:      &AccountAnonymous,
+			PrincipalArn: "arn:aws:iam::user/anonymous",
+			Actions: []Action{
+				"Read",
+				"Write",
 			},
+			Enabled: true,
 		},
-	}
+	},
+}
 
 	config := &iam_pb.S3ApiConfiguration{
 		Identities: make([]*iam_pb.Identity, 0),

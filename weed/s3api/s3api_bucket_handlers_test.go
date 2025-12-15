@@ -410,7 +410,8 @@ type testBucket struct {
 // mockIdentity creates a mock Identity for testing bucket visibility
 func mockIdentity(name string, isAdmin bool) *Identity {
 	identity := &Identity{
-		Name: name,
+		Name:    name,
+		Enabled: true,
 	}
 	if isAdmin {
 		identity.Credentials = []*Credential{
@@ -673,7 +674,8 @@ func TestListBucketsIssue7647(t *testing.T) {
 		
 		// Create identity for root user with Admin action
 		rootIdentity := &Identity{
-			Name: "root",
+			Name:    "root",
+			Enabled: true,
 			Credentials: []*Credential{
 				{
 					AccessKey: "ROOTID",
@@ -732,7 +734,8 @@ func TestListBucketsIssue7647(t *testing.T) {
 		// (this can happen with legacy buckets or manual creation)
 		
 		rootIdentity := &Identity{
-			Name: "root",
+			Name:    "root",
+			Enabled: true,
 			Actions: []Action{
 				s3_constants.ACTION_ADMIN,
 				s3_constants.ACTION_LIST,
@@ -756,7 +759,8 @@ func TestListBucketsIssue7647(t *testing.T) {
 		// Non-admin users should not see buckets without owner metadata
 		
 		regularUser := &Identity{
-			Name: "user1",
+			Name:    "user1",
+			Enabled: true,
 			Actions: []Action{
 				s3_constants.ACTION_READ,
 				s3_constants.ACTION_LIST,
